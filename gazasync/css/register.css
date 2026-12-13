@@ -1,0 +1,475 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at 15% 20%, rgb(102 126 234 / 18%), transparent 32%),
+    linear-gradient(135deg, #0f0c29, #302b63 55%, #24243e);
+  color: #f8fafc;
+  font-family: "Tajawal", "Cairo", Arial, sans-serif;
+}
+
+.container {
+  width: min(100%, 920px);
+  position: relative;
+  z-index: 1;
+}
+
+.form-header {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.form-header .logo-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 22%);
+}
+
+.form-header .logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.form-header h1 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(24px, 5vw, 32px);
+}
+
+.form-header p {
+  margin: 0;
+  color: rgb(255 255 255 / 72%);
+}
+
+.main-card,
+.family-section {
+  margin-bottom: 22px;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 7%);
+  box-shadow: 0 20px 55px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(16px);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.section-title .icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.section-title .icon svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.form-group label,
+.family-count-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgb(255 255 255 / 86%);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group label .required {
+  color: #ff8585;
+}
+
+.form-group input,
+.form-group select,
+.family-count-group input,
+.member-card-grid .form-group input,
+.member-card-grid .form-group select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 12px;
+  outline: none;
+  background-color: rgb(15 23 42 / 38%);
+  color: #fff;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: rgb(255 255 255 / 52%);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.family-count-group input:focus {
+  border-color: #9aa8ff;
+  box-shadow: 0 0 0 3px rgb(102 126 234 / 22%);
+}
+
+.form-group select {
+  color-scheme: dark;
+}
+
+.form-group input.error,
+.form-group select.error {
+  border-color: #ff8585;
+}
+
+.form-group input.success,
+.form-group select.success {
+  border-color: #51cf66;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-left: 52px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.password-hint {
+  margin-top: 7px;
+  color: rgb(255 255 255 / 64%);
+  font-size: 12px;
+}
+
+.error-message {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: #ff9a9a;
+  font-size: 12px;
+}
+
+.error-message.show {
+  display: flex;
+}
+
+.error-message svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: currentColor;
+}
+
+.server-alert {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.server-alert.ok {
+  border-color: rgb(81 207 102 / 36%);
+  background: rgb(81 207 102 / 13%);
+  color: #b7f7c2;
+}
+
+.server-alert.bad {
+  border-color: rgb(255 107 107 / 36%);
+  background: rgb(255 107 107 / 13%);
+  color: #ffc1c1;
+}
+
+.family-count-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.family-count-group label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.family-count-group input {
+  width: 100px;
+  text-align: center;
+}
+
+.btn-generate,
+.btn-register,
+.modal-btn {
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-generate {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.btn-generate svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.members-container {
+  display: grid;
+  gap: 14px;
+}
+
+.member-card {
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 15px;
+  background: rgb(15 23 42 / 25%);
+}
+
+.member-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.member-number {
+  color: #dbeafe;
+  font-weight: 700;
+}
+
+.member-card-actions,
+.modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-delete {
+  color: #ffaaaa;
+}
+
+.btn-edit svg,
+.btn-delete svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.member-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.member-card-grid .form-group label {
+  font-size: 13px;
+}
+
+.register-btn-container {
+  margin: 8px 0 24px;
+  text-align: center;
+}
+
+.btn-register {
+  min-width: min(100%, 220px);
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  box-shadow: 0 10px 28px rgb(102 126 234 / 26%);
+}
+
+.btn-register:hover,
+.btn-generate:hover,
+.modal-btn:hover {
+  filter: brightness(1.08);
+}
+
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgb(0 0 0 / 68%);
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  width: min(100%, 460px);
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 20px;
+  background: #1e1b3b;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 38%);
+}
+
+.modal-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 10%);
+}
+
+.modal-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.modal-box h3 {
+  margin: 0 0 10px;
+}
+
+.modal-box p {
+  color: rgb(255 255 255 / 78%);
+  line-height: 1.7;
+}
+
+.modal-id-display {
+  margin: 12px 0;
+  color: #c4b5fd;
+  font-size: 20px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.modal-buttons {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.modal-btn {
+  padding: 10px 14px;
+  background: #475569;
+}
+
+.modal-btn.primary,
+.modal-btn.success-btn {
+  background: #2563eb;
+}
+
+.modal-btn.danger {
+  background: #b91c1c;
+}
+
+.modal-btn.warning-btn {
+  background: #a16207;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 22px 12px;
+  }
+
+  .form-grid,
+  .member-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .family-count-group {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .family-count-group label {
+    width: 100%;
+  }
+
+  .family-count-group input {
+    flex: 0 0 82px;
+  }
+
+  .btn-generate {
+    flex: 1;
+  }
+}
